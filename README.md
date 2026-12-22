@@ -61,6 +61,9 @@ build fails unless `ssh-keygen` can generate an `mldsa44-ed25519` key, since
 OpenSSH leaves ML-DSA out without an error when the compiler lacks the C99
 features it needs.
 
+The source is built as published but for one line: `auth-passwd.c` gets an
+`#include <stdlib.h>`, which 10.6p2 needs to compile here.
+
 `--with-privsep-user=root` means the privsep fork does not drop to an
 unprivileged uid, so sshd needs no `sshd` entry in `/etc/passwd`. Callers that
 run it inside a namespace with their own user database do not have to declare

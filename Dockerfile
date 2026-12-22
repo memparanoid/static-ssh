@@ -69,11 +69,14 @@ WORKDIR /src
 # --with-privsep-path=/var/empty: an absolute path the caller must provide,
 #   owned by root and not writable by anyone else.
 # install-nokeys: no host keys are generated here. Every caller makes its own.
+# auth-passwd.c: 10.6p2's calls free without including stdlib.h, which GCC 14
+#   and later refuse to compile.
 RUN curl -fsSLO "https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-${OPENSSH_VERSION}.tar.gz" \
  && echo "${OPENSSH_SHA256}  openssh-${OPENSSH_VERSION}.tar.gz" | sha256sum -c - \
  && mkdir openssh \
  && tar xzf "openssh-${OPENSSH_VERSION}.tar.gz" --strip-components=1 -C openssh \
  && cd openssh \
+ && sed -i 's/^#include <stdio.h>$/&\n#include <stdlib.h>/' auth-passwd.c \
  && ./configure LDFLAGS="-static" \
       --prefix=/usr \
       --disable-strip \
