@@ -47,8 +47,11 @@ RUN test -n "${OPENSSH_VERSION}" && test -n "${OPENSSH_SHA256}"
 
 # zlib comes from Alpine as a static archive, so it is not built here. It is
 # pinned by the image digest above, same as the compiler.
+#
+# musl-dev carries the libc.a linked in, and third_party/musl-1.2.5 is that
+# version's license: another version fails here, and moves both.
 RUN apk add --no-cache \
-      build-base linux-headers pkgconf \
+      build-base linux-headers pkgconf 'musl-dev=~1.2.5' \
       zlib-dev zlib-static \
       curl file
 
@@ -108,13 +111,8 @@ RUN /out/ssh-keygen -q -t mldsa44-ed25519 -N '' -f /tmp/mldsa \
  && grep -E '^ssh-mldsa44-ed25519(@openssh\.com)? ' /tmp/mldsa.pub
 
 # --- the licenses of what was linked in ------------------------------------
-# musl's text is a copy in this repository, since Alpine does not install it:
-# the version check keeps that copy from describing a musl the image no longer
-# has.
+# musl's text is a copy in this repository, since Alpine does not install it.
 COPY third_party/ /third_party/
-
-RUN apk info -v musl | grep -q '^musl-1\.2\.5-' \
- || { echo "musl is not 1.2.5: replace third_party/musl-1.2.5" >&2; exit 1; }
 
 # zlib's license is the first comment of zlib.h; the last grep fails the build
 # when that comment is something else.
