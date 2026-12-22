@@ -126,10 +126,8 @@ RUN { \
       sed -n '1,/\*\//p' /usr/include/zlib.h; \
       echo; echo "== musl 1.2.5 =="; echo; \
       cat /third_party/musl-1.2.5; \
-      if grep -rqs --include='*.[ch]' Cryspen openssh; then \
-        echo; echo "== libcrux, vendored by OpenSSH =="; echo; \
-        cat /third_party/libcrux; \
-      fi; \
+      echo; echo "== libcrux, vendored by OpenSSH =="; echo; \
+      cat /third_party/libcrux; \
       if grep -qs libsodium openssh/ed25519.c; then \
         echo; echo "== libsodium, vendored by OpenSSH =="; echo; \
         cat /third_party/libsodium; \

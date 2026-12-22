@@ -130,5 +130,5 @@ so a recorded SHA256 stays meaningful.
 The build scripts here are MIT. Every release ships `THIRD_PARTY_LICENSES`,
 with the licenses of the code linked into its binaries: OpenSSH's `LICENCE`
 from that version's tarball, zlib's from the `zlib.h` it was built against,
-musl's, and those of the libcrux and libsodium code OpenSSH vendors, when that
-version carries it.
+musl's, libcrux's, which OpenSSH vendors, and libsodium's in the versions that
+vendor it.
